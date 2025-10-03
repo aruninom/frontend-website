@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom"; // ✅ ADD
 import hotels from "../data/hotels.json";
 import temples from "../data/temples.json";
 
@@ -19,14 +20,26 @@ export default function Booking() {
   });
 
   const [success, setSuccess] = useState(false);
+  const navigate = useNavigate(); // ✅ ADD
 
   const handle = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
   const submit = (e) => {
     e.preventDefault();
+
+    // 🔐 LOGIN CHECK
+    const user = localStorage.getItem("user"); // ya token ka naam jo tum login ke time set karte ho
+    if (!user) {
+      alert("⚠️ Please login first to book.");
+      navigate("/login"); // login page pe bhej do
+      return;
+    }
+
+    // ✅ Agar login hai to booking submit karo
     setSuccess(true);
     setTimeout(() => setSuccess(false), 3000);
+
     setForm({
       name: "",
       phone: "",

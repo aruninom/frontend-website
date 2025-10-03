@@ -3,6 +3,7 @@ import products from "../data/products.json";
 import { useCart } from "../contexts/CartContext";
 import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
+import { useState } from "react";
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -11,6 +12,9 @@ export default function ProductDetail() {
 
   // Animation trigger on scroll
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.3 });
+
+  // Modal state
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   if (!product)
     return (
@@ -63,12 +67,51 @@ export default function ProductDetail() {
             Add to Cart
           </button>
           <button
+            onClick={() => setShowPaymentModal(true)}
             className="btn-secondary w-full sm:w-auto"
           >
             Buy Now
           </button>
         </div>
       </div>
+
+      {/* Payment Option Modal */}
+      {showPaymentModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white p-6 rounded-2xl shadow-lg w-80">
+            <h3 className="text-xl font-bold mb-4 text-center">
+              Choose Payment Option
+            </h3>
+            <div className="flex flex-col gap-3">
+              <button
+                onClick={() => {
+                  alert("Order placed with Cash on Delivery ✅");
+                  setShowPaymentModal(false);
+                }}
+                className="btn-primary"
+              >
+                Cash on Delivery
+              </button>
+              <button
+                onClick={() => {
+                  alert("Redirecting to Online Payment Gateway... 💳");
+                  setShowPaymentModal(false);
+                  // Yaha tu Razorpay/Stripe ka integration add karega
+                }}
+                className="btn-secondary"
+              >
+                Online Payment
+              </button>
+            </div>
+            <button
+              onClick={() => setShowPaymentModal(false)}
+              className="mt-4 text-gray-600 hover:text-gray-900 text-sm w-full"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
