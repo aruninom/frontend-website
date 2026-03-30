@@ -1,18 +1,29 @@
-
-# Braj Brahman (Improved UI)
+# Braj Brahman (Frontend + Backend)
 
 ## What's inside
-- Modern hero section with overlay
-- Polished cards, buttons, and sections
-- Tailwind setup and custom brand colors
-- Routing for Temples/Hotels/Paths/Booking/Store/Cart/Checkout
-- Cart context with total + qty management
-- Fixed Vite plugin dependency (@vitejs/plugin-react)
+- Modern frontend built with React + Vite + Tailwind.
+- Booking-ready UI for homepage, hotels, paths store, darshan, mandir, and transport.
+- New dedicated backend module (`/backend`) with booking APIs and catalog APIs.
 
-## Run
+## Frontend Run
 ```bash
 npm install
 npm run dev
 ```
 
-If you previously saw: "Cannot find package '@vitejs/plugin-react'", it's fixed here.
+## Backend Run
+```bash
+cd backend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+## Backend API Coverage
+- `GET /health`
+- `GET /api/catalog/services`
+- `GET /api/catalog/services/:serviceType`
+- `POST /api/bookings`
+- `GET /api/bookings`
+- `GET /api/bookings/:bookingId`
+- `PATCH /api/bookings/:bookingId/status`
