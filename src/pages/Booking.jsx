@@ -25,34 +25,82 @@ export default function Booking() {
   const handle = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
-  const submit = (e) => {
+  // const submit = (e) => {
+  //   e.preventDefault();
+
+  //   // 🔐 LOGIN CHECK
+  //   const user = localStorage.getItem("user"); // ya token ka naam jo tum login ke time set karte ho
+  //   if (!user) {
+  //     alert("⚠️ Please login first to book.");
+  //     navigate("/login"); // login page pe bhej do
+  //     return;
+  //   }
+
+  //   // ✅ Agar login hai to booking submit karo
+  //   setSuccess(true);
+  //   setTimeout(() => setSuccess(false), 3000);
+
+  //   setForm({
+  //     name: "",
+  //     phone: "",
+  //     date: "",
+  //     people: 1,
+  //     notes: "",
+  //     type: "",
+  //     package: "",
+  //     darshanTime: "",
+  //     hotel: "",
+  //     transport: "",
+  //     temple: "",
+  //   });
+  // };
+
+  const submit = async (e) => {
     e.preventDefault();
 
-    // 🔐 LOGIN CHECK
-    const user = localStorage.getItem("user"); // ya token ka naam jo tum login ke time set karte ho
+    // 🔐 LOGIN CHECK (same)
+    const user = localStorage.getItem("user");
     if (!user) {
       alert("⚠️ Please login first to book.");
-      navigate("/login"); // login page pe bhej do
+      navigate("/login");
       return;
     }
 
-    // ✅ Agar login hai to booking submit karo
-    setSuccess(true);
-    setTimeout(() => setSuccess(false), 3000);
+    try {
+      // 🔥 BACKEND SAVE (NEW LINE)
+      const res = await fetch("http://localhost:5000/api/bookings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form), // 👈 pura form send
+      });
 
-    setForm({
-      name: "",
-      phone: "",
-      date: "",
-      people: 1,
-      notes: "",
-      type: "",
-      package: "",
-      darshanTime: "",
-      hotel: "",
-      transport: "",
-      temple: "",
-    });
+      const data = await res.json();
+      console.log("Saved:", data);
+
+      // ✅ SAME UI CODE (unchanged)
+      setSuccess(true);
+      setTimeout(() => setSuccess(false), 3000);
+
+      setForm({
+        name: "",
+        phone: "",
+        date: "",
+        people: 1,
+        notes: "",
+        type: "",
+        package: "",
+        darshanTime: "",
+        hotel: "",
+        transport: "",
+        temple: "",
+      });
+
+    } catch (err) {
+      console.log(err);
+      alert("Error ❌");
+    }
   };
 
   // Packages Data

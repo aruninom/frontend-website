@@ -12,7 +12,7 @@ export default function Signup() {
     e.preventDefault();
     localStorage.setItem("user", JSON.stringify({ email: form.email }));
     alert("Signup Successful!");
-    window.location.href = "/booking";
+    window.location.href = "/home";
   };
 
   return (
